@@ -113,9 +113,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     : 'U';
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-14 z-50 bg-zinc-950/90 border-b border-white/10 backdrop-blur-xl px-4 flex items-center justify-between text-white select-none">
+    <header className="fixed top-0 left-0 right-0 h-14 z-50 bg-zinc-950/90 border-b border-white/10 backdrop-blur-xl px-2.5 sm:px-4 flex items-center justify-between gap-2 text-white select-none">
       {/* Left section */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
         {onMobileMenuToggle && (
           <button
             type="button"
