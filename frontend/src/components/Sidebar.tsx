@@ -43,12 +43,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
     ? activeWorkspace.name.trim().slice(0, 2).toUpperCase()
     : 'WS';
 
+  const closeOnMobile = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      onToggle();
+    }
+  };
+
   return (
-    <aside
-      className={`fixed left-0 top-14 bottom-0 z-40 bg-zinc-950/95 border-r border-white/10 text-white flex flex-col justify-between transition-all duration-300 ${
-        isOpen ? 'w-60' : 'w-14'
-      }`}
-    >
+    <>
+      {isOpen && (
+        <div
+          className="fixed inset-0 top-14 z-30 bg-black/60 backdrop-blur-xs md:hidden"
+          onClick={onToggle}
+        />
+      )}
+      <aside
+        className={`fixed left-0 top-14 bottom-0 z-40 bg-zinc-950/95 border-r border-white/10 text-white flex flex-col justify-between transition-all duration-300 ${
+          isOpen
+            ? 'translate-x-0 w-64 md:w-60'
+            : '-translate-x-full pointer-events-none md:pointer-events-auto md:translate-x-0 md:w-14'
+        }`}
+      >
       <div className="p-3">
         {/* Workspace banner / collapse toggle */}
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
@@ -84,7 +99,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <nav className="space-y-1 mb-6">
           <button
             type="button"
-            onClick={() => onSelectSection && onSelectSection('boards')}
+            onClick={() => {
+              onSelectSection?.('boards');
+              closeOnMobile();
+            }}
             className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
               activeSection === 'boards'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm'
@@ -98,7 +116,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             type="button"
-            onClick={() => onSelectSection && onSelectSection('templates')}
+            onClick={() => {
+              onSelectSection?.('templates');
+              closeOnMobile();
+            }}
             className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
               activeSection === 'templates'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm'
@@ -112,7 +133,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             type="button"
-            onClick={() => onSelectSection && onSelectSection('home')}
+            onClick={() => {
+              onSelectSection?.('home');
+              closeOnMobile();
+            }}
             className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
               activeSection === 'home'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm'
@@ -207,6 +231,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
       </div>
     </aside>
+    </>
   );
 };
 
