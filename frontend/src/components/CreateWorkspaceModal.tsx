@@ -51,7 +51,7 @@ export const CreateWorkspaceModal: React.FC<CreateWorkspaceModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md bg-zinc-900 text-white rounded-2xl border border-white/10 shadow-2xl p-6 overflow-hidden space-y-5"
+        className="relative w-full max-w-md bg-zinc-900 text-white rounded-2xl border border-white/10 shadow-2xl p-6 overflow-hidden space-y-5 animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
