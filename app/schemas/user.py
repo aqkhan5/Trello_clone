@@ -5,6 +5,8 @@ import dns.exception
 import dns.resolver
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
+from app.core.security import validate_password_policy
+
 
 def has_valid_mx_record(domain: str) -> bool:
     """Verify if a domain has valid Mail Exchange (MX) records."""
@@ -32,6 +34,11 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("password")
+    @classmethod
+    def check_password_policy(cls, v: str) -> str:
+        return validate_password_policy(v)
 
 
 class UserResponse(UserBase):
