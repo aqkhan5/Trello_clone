@@ -1627,7 +1627,7 @@ export const CardDetailModal: React.FC<CardDetailModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-2 sm:p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-2 sm:p-4 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={(e) => {
         // Only close if clicking directly on the backdrop (not children)
         if (e.target === e.currentTarget) onClose();
@@ -1642,7 +1642,7 @@ export const CardDetailModal: React.FC<CardDetailModalProps> = ({
 
       {/* Modal Container */}
       <div
-        className="relative z-[101] flex flex-col w-full max-w-5xl max-h-[92vh] rounded-2xl border border-[#384148] bg-[#22272b] text-[#b6c2cf] shadow-2xl overflow-hidden"
+        className="relative z-[101] flex flex-col w-full max-w-5xl max-h-[92vh] rounded-2xl border border-[#384148] bg-[#22272b] text-[#b6c2cf] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hidden File Input - inside modal so it doesn't bubble to backdrop */}
