@@ -376,7 +376,7 @@ export const BoardMenuDrawer: React.FC<BoardMenuDrawerProps> = ({
     <>
       {/* Backdrop overlay */}
       <div
-        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] transition-opacity"
+        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] animate-in fade-in duration-150"
         onClick={onClose}
       />
 
@@ -1620,11 +1620,11 @@ export const BoardMenuDrawer: React.FC<BoardMenuDrawerProps> = ({
       {/* Copy Board Modal */}
       {isCopying && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={() => setIsCopying(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl bg-zinc-900 border border-white/10 p-5 space-y-4 shadow-2xl text-white"
+            className="w-full max-w-sm rounded-2xl bg-zinc-900 border border-white/10 p-5 space-y-4 shadow-2xl text-white animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -1676,11 +1676,11 @@ export const BoardMenuDrawer: React.FC<BoardMenuDrawerProps> = ({
       {/* Close Board Confirmation Modal */}
       {confirmCloseBoard && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={() => setConfirmCloseBoard(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl bg-zinc-900 border border-rose-500/30 p-5 space-y-4 shadow-2xl text-white"
+            className="w-full max-w-sm rounded-2xl bg-zinc-900 border border-rose-500/30 p-5 space-y-4 shadow-2xl text-white animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 text-rose-400">
@@ -1716,11 +1716,11 @@ export const BoardMenuDrawer: React.FC<BoardMenuDrawerProps> = ({
       {/* Email-to-board Modal */}
       {showEmailModal && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={() => setShowEmailModal(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl bg-zinc-900 border border-white/10 p-5 space-y-4 shadow-2xl text-white"
+            className="w-full max-w-sm rounded-2xl bg-zinc-900 border border-white/10 p-5 space-y-4 shadow-2xl text-white animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
