@@ -9,14 +9,12 @@ import {
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
-  CheckCircle2,
-  Check,
-  Building,
   AlertCircle,
   Loader2,
 } from 'lucide-react';
 import { register } from '../services/auth';
 import { QuashaLogo } from '../components/QuashaLogo';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -28,16 +26,14 @@ export const RegisterPage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Live password validation
-  const hasMinLength = password.length >= 10;
-  const hasSymbolAndNumber = /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password);
-  const hasUpperAndLower = /[a-z]/.test(password) && /[A-Z]/.test(password);
-  const hasGoodPattern = !/12345|password|qwerty/i.test(password);
-
-  const passedCriteria = [hasMinLength, hasSymbolAndNumber, hasUpperAndLower, hasGoodPattern].filter(Boolean).length;
-
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (password.length < 8 || !/[A-Za-z]/.test(password) || !/[^A-Za-z]/.test(password)) {
+      setErrorMessage(
+        'Password must be at least 8 characters and combine letters with numbers or special characters.'
+      );
+      return;
+    }
     if (!termsAccepted) {
       setErrorMessage('Please accept the Terms of Service to create an account.');
       return;
@@ -56,7 +52,13 @@ export const RegisterPage: React.FC = () => {
     } catch (err: any) {
       if (err.response?.data?.detail) {
         const detail = err.response.data.detail;
-        setErrorMessage(typeof detail === 'string' ? detail : JSON.stringify(detail));
+        setErrorMessage(
+          Array.isArray(detail)
+            ? detail.map((d: any) => d?.msg || JSON.stringify(d)).join(' ')
+            : typeof detail === 'string'
+              ? detail
+              : JSON.stringify(detail)
+        );
       } else {
         setErrorMessage('Unable to complete registration. Please try again.');
       }
@@ -66,7 +68,7 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-between bg-zinc-950 font-sans text-white select-none">
+    <div className="min-h-screen w-full overflow-x-hidden relative flex flex-col justify-between bg-zinc-950 font-sans text-white select-none">
       {/* Background wallpaper with atmospheric gradient */}
       <div
         className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
@@ -78,7 +80,7 @@ export const RegisterPage: React.FC = () => {
       </div>
 
       {/* Header */}
-      <header className="relative z-20 w-full bg-white/5 backdrop-blur-md border-b border-white/10 shadow-sm">
+      <header className="relative z-20 w-full bg-white/85 dark:bg-white/5 backdrop-blur-md border-b border-zinc-200 dark:border-white/10 shadow-sm">
         <div className="h-16 w-full px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/dashboard" className="flex items-center gap-2 text-white">
@@ -90,11 +92,12 @@ export const RegisterPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-3 sm:gap-4 text-xs">
             <div className="hidden sm:flex items-center gap-1.5 text-white/80">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>256-bit TLS Encrypted</span>
             </div>
+            <ThemeToggle className="bg-white/10 hover:bg-white/15 border border-white/10" />
             <Link
               to="/dashboard"
               className="flex items-center gap-1 text-white/90 hover:text-white transition-colors font-medium"
@@ -107,11 +110,10 @@ export const RegisterPage: React.FC = () => {
       </header>
 
       {/* Main Registration Container */}
-      <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-md my-4 relative">
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-6 sm:p-6">
+        <div className="w-full max-w-md mx-auto my-2 sm:my-4 relative animate-in fade-in zoom-in-95 duration-300">
           {/* Ambient Glows */}
-          <div className="absolute -top-12 -left-12 w-48 h-48 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-green-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -inset-2 rounded-3xl bg-gradient-to-r from-emerald-500/20 via-green-500/15 to-emerald-400/20 blur-xl opacity-75 pointer-events-none quasha-glow-pulse" />
 
           {/* Centered Glass Card */}
           <div className="relative bg-zinc-900/90 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl text-white">
@@ -155,15 +157,9 @@ export const RegisterPage: React.FC = () => {
 
               {/* Work Email */}
               <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-white/80" htmlFor="reg-email">
-                    Work Email
-                  </label>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">
-                    <Building className="w-3 h-3" />
-                    <span>Enterprise domain detected</span>
-                  </span>
-                </div>
+                <label className="block text-xs font-semibold text-white/80" htmlFor="reg-email">
+                  Work Email
+                </label>
                 <div className="relative flex items-center">
                   <Mail className="w-4 h-4 absolute left-3 text-white/40 pointer-events-none" />
                   <input
@@ -175,18 +171,6 @@ export const RegisterPage: React.FC = () => {
                     placeholder="you@company.com"
                     className="w-full h-10 bg-zinc-950/80 border border-white/10 rounded-xl pl-9 pr-3 text-xs text-white placeholder-white/30 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition"
                   />
-                </div>
-
-                {/* Domain Verification pill */}
-                <div className="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/20 px-2.5 py-1.5 rounded-lg text-emerald-300 text-[11px]">
-                  <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 font-bold" />
-                    <span>Valid MX records verified (cloudscale.dev)</span>
-                  </div>
-                  <span className="flex h-1.5 w-1.5 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-                  </span>
                 </div>
               </div>
 
@@ -201,6 +185,8 @@ export const RegisterPage: React.FC = () => {
                     id="reg-password"
                     type={showPassword ? 'text' : 'password'}
                     required
+                    minLength={8}
+                    placeholder="Min. 8 characters (letters & numbers/symbols)"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full h-10 bg-zinc-950/80 border border-white/10 rounded-xl pl-9 pr-10 text-xs text-white placeholder-white/30 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition"
@@ -212,46 +198,6 @@ export const RegisterPage: React.FC = () => {
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
-                </div>
-
-                {/* Strength meter */}
-                <div className="pt-1">
-                  <div className="flex items-center justify-between text-[11px] text-white/70 mb-1">
-                    <span>Password Strength</span>
-                    <span className="text-emerald-400 font-semibold">
-                      {passedCriteria >= 4 ? 'Strong password' : passedCriteria >= 2 ? 'Medium password' : 'Weak password'}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-4 gap-1.5 w-full">
-                    {[1, 2, 3, 4].map((step) => (
-                      <div
-                        key={step}
-                        className={`h-1 rounded-full transition-all duration-300 ${
-                          passedCriteria >= step ? 'bg-emerald-400 shadow-sm shadow-emerald-400/50' : 'bg-white/15'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Checklist Requirements */}
-                <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-1.5 text-[10px] text-white/75">
-                  <div className="flex items-center gap-1.5">
-                    <Check className={`w-3 h-3 ${hasMinLength ? 'text-emerald-400' : 'text-white/30'}`} />
-                    <span className={hasMinLength ? 'text-emerald-300' : ''}>Min. 10 characters</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check className={`w-3 h-3 ${hasSymbolAndNumber ? 'text-emerald-400' : 'text-white/30'}`} />
-                    <span className={hasSymbolAndNumber ? 'text-emerald-300' : ''}>1 symbol & number</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check className={`w-3 h-3 ${hasUpperAndLower ? 'text-emerald-400' : 'text-white/30'}`} />
-                    <span className={hasUpperAndLower ? 'text-emerald-300' : ''}>Upper & lower case</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check className={`w-3 h-3 ${hasGoodPattern ? 'text-emerald-400' : 'text-white/30'}`} />
-                    <span className={hasGoodPattern ? 'text-emerald-300' : ''}>No common patterns</span>
-                  </div>
                 </div>
               </div>
 
@@ -304,11 +250,11 @@ export const RegisterPage: React.FC = () => {
                 type="button"
                 className="flex items-center justify-center gap-2 h-9 px-3 bg-zinc-800/80 hover:bg-zinc-800 rounded-xl text-xs text-white/90 hover:text-white transition cursor-pointer border border-white/10"
               >
-                <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z" fill="#EA4335" />
-                  <path d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z" fill="#4285F4" />
-                  <path d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.1-1.6.4-2.3L1.9 7.3C.7 9.7 0 12.3 0 15.2c0 2.8.7 5.5 1.9 7.9l3.7-2.9z" fill="#FBBC05" />
-                  <path d="M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.4-6.4-5.2L1.9 16.5C3.7 20.2 7.5 23.5 12 23.5z" fill="#34A853" />
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05" />
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335" />
                 </svg>
                 <span>Google</span>
               </button>

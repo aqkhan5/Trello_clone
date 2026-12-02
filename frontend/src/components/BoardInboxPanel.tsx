@@ -233,7 +233,7 @@ export const BoardInboxPanel: React.FC<BoardInboxPanelProps> = ({
   return (
     <div
       style={{ backgroundColor: inboxBg }}
-      className="h-full flex flex-col rounded-2xl border border-white/10 text-white shadow-2xl overflow-hidden select-none relative transition-colors duration-300"
+      className="quasha-on-media h-full flex flex-col rounded-2xl border border-white/10 text-white shadow-2xl overflow-hidden select-none relative transition-colors duration-300"
     >
       {/* Toast Notification */}
       {toastMessage && (

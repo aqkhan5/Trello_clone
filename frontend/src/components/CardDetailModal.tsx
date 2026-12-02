@@ -1650,7 +1650,7 @@ export const CardDetailModal: React.FC<CardDetailModalProps> = ({
         {/* Cover Banner Header (Pictures 2 & 3) */}
         <div
           className={`relative ${
-            coverColor || coverImage ? 'h-28 sm:h-32' : 'h-14'
+            coverColor || coverImage ? 'quasha-on-media h-28 sm:h-32' : 'h-14'
           } w-full shrink-0 transition-colors ${
             coverColor && coverColor.startsWith('bg-')
               ? coverColor

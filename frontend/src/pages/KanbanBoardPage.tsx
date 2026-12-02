@@ -49,6 +49,7 @@ import { BoardPlannerPanel } from '../components/BoardPlannerPanel';
 import { BoardInboxPanel } from '../components/BoardInboxPanel';
 import { BoardViewsPopover, type BoardViewMode } from '../components/BoardViewsPopover';
 import { QuashaLogo } from '../components/QuashaLogo';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { BoardViewsCanvas } from '../components/BoardViewsCanvas';
 import SwitchBoardsPopover from '../components/SwitchBoardsPopover';
 import { CreateBoardModal } from '../components/CreateBoardModal';
@@ -1954,7 +1955,7 @@ export const KanbanBoardPage: React.FC = () => {
       )}
 
       {/* Top Navbar */}
-      <header className="relative z-30 flex h-12 w-full items-center justify-between border-b border-white/10 bg-black/40 px-3 sm:px-4 backdrop-blur-md">
+      <header className={`relative z-30 flex h-12 w-full items-center justify-between border-b border-white/10 bg-black/40 px-3 sm:px-4 backdrop-blur-md ${boardBg && boardBg !== 'default' ? 'quasha-on-media' : ''}`}>
         <div className="flex items-center gap-3">
           <Link to="/dashboard" className="flex items-center gap-2 group text-white">
             <QuashaLogo size="sm" />
@@ -2045,25 +2046,25 @@ export const KanbanBoardPage: React.FC = () => {
 
           <Link
             to="/dashboard"
-            className="flex items-center gap-1 rounded-md bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 px-2.5 py-1 text-xs font-bold text-zinc-950 shadow-md shadow-emerald-500/20 transition ml-1"
+            className="flex items-center gap-1 rounded-md bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 px-2 sm:px-2.5 py-1 text-xs font-bold text-zinc-950 shadow-md shadow-emerald-500/20 quasha-interactive ml-1 shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>Create</span>
+            <span className="hidden sm:inline">Create</span>
           </Link>
         </div>
 
         {/* Global Search Bar */}
-        <div className="flex flex-1 max-w-sm mx-4 items-center">
+        <div className="flex flex-1 max-w-sm mx-2 sm:mx-4 items-center min-w-0">
           <button
             type="button"
             onClick={() => setIsGlobalSearchOpen(true)}
             className="relative w-full text-left cursor-pointer group"
           >
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-white/40 group-hover:text-white/70 transition" />
-            <div className="h-8 w-full rounded-md border border-white/15 bg-white/10 pl-8 pr-12 text-xs text-white/50 backdrop-blur-sm transition group-hover:border-white/30 group-hover:bg-white/15 flex items-center">
+            <div className="h-8 w-full rounded-md border border-white/15 bg-white/10 pl-8 pr-3 sm:pr-12 text-xs text-white/50 backdrop-blur-sm transition group-hover:border-white/30 group-hover:bg-white/15 flex items-center truncate">
               Search...
             </div>
-            <kbd className="absolute right-2 top-1/2 -translate-y-1/2 rounded border border-white/20 bg-black/40 px-1 py-0.5 text-[9px] font-medium text-white/50 group-hover:text-white/70">
+            <kbd className="hidden sm:inline-block absolute right-2 top-1/2 -translate-y-1/2 rounded border border-white/20 bg-black/40 px-1 py-0.5 text-[9px] font-medium text-white/50 group-hover:text-white/70">
               Ctrl K
             </kbd>
           </button>
@@ -2071,6 +2072,9 @@ export const KanbanBoardPage: React.FC = () => {
 
         {/* Controls */}
         <div className="flex items-center gap-1.5">
+          {/* Theme Toggle */}
+          <ThemeToggle size="sm" className="rounded-full text-white/70 hover:bg-white/10 hover:text-white" />
+
           {/* Notifications Bell */}
           <div className="relative">
             <button
@@ -2194,7 +2198,7 @@ export const KanbanBoardPage: React.FC = () => {
       </header>
 
       {/* Board Sub-Header */}
-      <div className="relative z-20 flex h-12 w-full items-center justify-between border-b border-white/10 bg-black/25 px-3 sm:px-4 backdrop-blur-md gap-2">
+      <div className={`relative z-20 flex min-h-12 w-full flex-wrap sm:flex-nowrap items-center justify-between border-b border-white/10 bg-black/25 px-3 sm:px-4 py-1.5 sm:py-0 backdrop-blur-md gap-1.5 sm:gap-2 ${boardBg && boardBg !== 'default' ? 'quasha-on-media' : ''}`}>
         {/* Left Options */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {isLoading && !board ? (
@@ -2810,16 +2814,16 @@ export const KanbanBoardPage: React.FC = () => {
                                                if (snapshotDraggableCard.isDragging || snapshotDraggableCard.isDropAnimating) return;
                                                handleCardClick(card, column.title);
                                              }}
-                                             className={`group relative rounded-xl p-2.5 sm:p-3 shadow-sm hover:shadow-md cursor-pointer select-none transition-all duration-150 border ${
+                                             className={`group relative rounded-xl p-2.5 sm:p-3 shadow-sm hover:shadow-lg cursor-pointer select-none transition-all duration-200 border ${
                                                card.coverColor && card.coverColor.startsWith('bg-')
-                                                 ? `${card.coverColor} text-white border-transparent`
+                                                 ? `quasha-on-media ${card.coverColor} text-white border-transparent`
                                                  : card.coverColor
-                                                 ? 'text-white border-transparent'
+                                                 ? 'quasha-on-media text-white border-transparent'
                                                  : 'bg-zinc-800/90 hover:bg-zinc-800 border-white/5 text-white/95'
                                              } ${
                                                snapshotDraggableCard.isDragging
                                                  ? 'shadow-2xl ring-2 ring-emerald-500/60 opacity-95 bg-zinc-800 cursor-grabbing z-50'
-                                                 : 'hover:ring-2 hover:ring-emerald-500/60 hover:border-transparent'
+                                                 : 'hover:-translate-y-0.5 hover:ring-2 hover:ring-emerald-500/60 hover:border-transparent'
                                              }`}
                                            >
                                              {/* Cover Image */}
@@ -3163,7 +3167,7 @@ export const KanbanBoardPage: React.FC = () => {
             }}
             className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer active:scale-95 ${
               !isInboxOpen && !isPlannerOpen
-                ? 'bg-white text-zinc-950 font-semibold shadow-md'
+                ? 'bg-emerald-500 text-zinc-950 font-semibold shadow-md'
                 : 'text-[#579dff] hover:bg-white/10'
             }`}
           >

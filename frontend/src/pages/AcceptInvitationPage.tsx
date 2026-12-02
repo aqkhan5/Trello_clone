@@ -73,8 +73,8 @@ export const AcceptInvitationPage: React.FC = () => {
 
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-950 p-4 text-white font-sans">
-        <div className="w-full max-w-md p-8 rounded-2xl bg-zinc-900 border border-white/10 text-center shadow-2xl">
+      <div className="min-h-screen w-full overflow-x-hidden flex items-center justify-center bg-zinc-950 p-4 text-white font-sans">
+        <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-zinc-900 border border-white/10 text-center shadow-2xl animate-in fade-in zoom-in-95 duration-300">
           <div className="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 mx-auto flex items-center justify-center mb-4">
             <AlertCircle className="w-6 h-6" />
           </div>
@@ -94,7 +94,7 @@ export const AcceptInvitationPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-zinc-950 p-4 sm:p-6 text-white font-sans select-none">
+    <div className="min-h-screen w-full overflow-x-hidden flex flex-col justify-between bg-zinc-950 p-4 sm:p-6 text-white font-sans select-none">
       {/* Top Navbar Header */}
       <header className="flex items-center justify-between max-w-6xl w-full mx-auto py-2">
         <Link to="/dashboard" className="flex items-center gap-2 text-white">

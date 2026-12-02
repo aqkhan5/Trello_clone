@@ -542,7 +542,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
           <div className="flex-1 overflow-y-auto p-6 space-y-5">
             {/* Banner preview */}
             <div
-              className="rounded-2xl p-5 border border-white/15 shadow-inner relative overflow-hidden"
+              className="quasha-on-media rounded-2xl p-5 border border-white/15 shadow-inner relative overflow-hidden"
               style={{ background: selectedTemplate.background }}
             >
               <div className="relative z-10 space-y-2">

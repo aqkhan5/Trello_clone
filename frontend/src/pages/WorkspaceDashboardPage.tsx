@@ -80,7 +80,9 @@ const BG_PRESETS = [
 export const WorkspaceDashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [dashboardSection, setDashboardSection] = useState<DashboardNavSection>('boards');
   const [templateSearchQuery, setTemplateSearchQuery] = useState('');
   const [selectedTemplateCategory, setSelectedTemplateCategory] = useState<string>('all');
@@ -444,7 +446,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 font-sans text-white select-none">
+    <div className="min-h-screen w-full overflow-x-hidden bg-zinc-950 font-sans text-white select-none">
       {/* Top Navbar */}
       <Navbar
         onMobileMenuToggle={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -510,16 +512,16 @@ export const WorkspaceDashboardPage: React.FC = () => {
             {dashboardSection === 'boards' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 {/* Top Workspace Banner */}
-                <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/10 shadow-2xl space-y-6">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div className="flex items-start sm:items-center gap-5">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 via-green-500 to-teal-600 text-zinc-950 font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25 shrink-0">
+                <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-4 sm:p-6 lg:p-8 border border-white/10 shadow-2xl space-y-5 sm:space-y-6">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
+                <div className="flex items-start sm:items-center gap-3.5 sm:gap-5 min-w-0">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-500 via-green-500 to-teal-600 text-zinc-950 font-extrabold text-lg sm:text-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25 shrink-0">
                     {activeWorkspace?.name
                       ? activeWorkspace.name.trim().slice(0, 2).toUpperCase()
                       : 'WS'}
                   </div>
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className="space-y-1.5 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       {isEditingWorkspaceName ? (
                         <input
                           type="text"
@@ -531,7 +533,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                             if (e.key === 'Escape') setIsEditingWorkspaceName(false);
                           }}
                           autoFocus
-                          className="h-9 rounded-xl border border-emerald-500 bg-zinc-950/90 px-3 text-xl font-bold text-white focus:outline-none shadow-lg"
+                          className="h-9 rounded-xl border border-emerald-500 bg-zinc-950/90 px-3 text-base sm:text-xl font-bold text-white focus:outline-none shadow-lg max-w-full"
                         />
                       ) : (
                         <h1
@@ -541,21 +543,21 @@ export const WorkspaceDashboardPage: React.FC = () => {
                               setWorkspaceNameInput(activeWorkspace.name);
                             }
                           }}
-                          className="text-2xl font-bold tracking-tight text-white cursor-pointer hover:bg-white/10 px-2 py-0.5 rounded-lg transition"
+                          className="text-lg sm:text-2xl font-bold tracking-tight text-white cursor-pointer hover:bg-white/10 px-1.5 py-0.5 -ml-1.5 rounded-lg transition break-words"
                           title="Click to rename workspace"
                         >
                           {activeWorkspace?.name || 'No Workspace Selected'}
                         </h1>
                       )}
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">
-                        <ShieldCheck className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-[11px] font-semibold">
+                        <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                         <span>Verified Team</span>
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/90 text-[11px] font-medium backdrop-blur-sm">
+                      <span className="px-2 py-0.5 rounded-full bg-white/10 text-white/90 text-[10px] sm:text-[11px] font-medium backdrop-blur-sm">
                         Enterprise
                       </span>
                     </div>
-                    <p className="text-xs text-white/60 max-w-2xl">
+                    <p className="text-xs text-white/60 max-w-2xl leading-relaxed">
                       {activeWorkspace?.description ||
                         'Create and organize your boards, collaborate with team members, and track development velocity.'}
                     </p>
@@ -563,74 +565,75 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 </div>
 
                 {/* Workspace Action Buttons */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
                   <button
                     type="button"
                     onClick={() => setIsCreateWorkspaceModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-md transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-semibold backdrop-blur-md transition cursor-pointer"
                   >
-                    <Briefcase className="w-4 h-4" />
-                    <span>New Workspace</span>
+                    <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    <span className="truncate">New Workspace</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsInviteModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-zinc-950 text-xs font-bold shadow-md shadow-emerald-500/20 transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-zinc-950 text-[11px] sm:text-xs font-bold shadow-md shadow-emerald-500/20 transition cursor-pointer"
                   >
-                    <Users className="w-4 h-4" />
-                    <span>Invite Members</span>
+                    <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    <span className="truncate">Invite Members</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsCreateModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-md transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-semibold backdrop-blur-md transition cursor-pointer"
                   >
-                    <Plus className="w-4 h-4" />
-                    <span>New Board</span>
+                    <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    <span className="truncate">New Board</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsWorkspaceSettingsModalOpen(true)}
-                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:p-0 sm:w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer"
                     title="Workspace Settings"
                   >
-                    <Settings className="w-4 h-4" />
+                    <Settings className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    <span className="sm:hidden">Settings</span>
                   </button>
                 </div>
               </div>
 
               {/* Metric Cards Bar */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2 border-t border-white/5">
-                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3.5 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">Active Boards</span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-bold text-white">{boards.length}</span>
-                    <span className="text-[11px] text-emerald-400 font-medium">In Workspace</span>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-3 border-t border-white/5">
+                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3 sm:p-3.5 space-y-1">
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/50">Active Boards</span>
+                  <div className="flex items-baseline gap-1.5 sm:gap-2">
+                    <span className="text-xl sm:text-2xl font-bold text-white">{boards.length}</span>
+                    <span className="text-[10px] sm:text-[11px] text-emerald-400 font-medium">In Workspace</span>
                   </div>
                 </div>
 
-                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3.5 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">Team Members</span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-bold text-white">1</span>
-                    <span className="text-[11px] text-white/50">Owner</span>
+                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3 sm:p-3.5 space-y-1">
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/50">Team Members</span>
+                  <div className="flex items-baseline gap-1.5 sm:gap-2">
+                    <span className="text-xl sm:text-2xl font-bold text-white">1</span>
+                    <span className="text-[10px] sm:text-[11px] text-white/50">Owner</span>
                   </div>
                 </div>
 
-                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3.5 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">Your Workspaces</span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-bold text-white">{workspaces.length}</span>
-                    <span className="text-[11px] text-emerald-400 font-medium">Synced</span>
+                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3 sm:p-3.5 space-y-1">
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/50">Your Workspaces</span>
+                  <div className="flex items-baseline gap-1.5 sm:gap-2">
+                    <span className="text-xl sm:text-2xl font-bold text-white">{workspaces.length}</span>
+                    <span className="text-[10px] sm:text-[11px] text-emerald-400 font-medium">Synced</span>
                   </div>
                 </div>
 
-                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3.5 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">Connected Gateway</span>
-                  <div className="flex items-center gap-2 pt-1">
-                    <span className="flex items-center gap-1.5 text-xs text-white font-medium">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      FastAPI Backend
+                <div className="bg-white/5 backdrop-blur-md rounded-xl p-3 sm:p-3.5 space-y-1">
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/50">Connected Gateway</span>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5 sm:pt-1">
+                    <span className="flex items-center gap-1.5 text-[11px] sm:text-xs text-white font-medium whitespace-nowrap">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                      FastAPI
                     </span>
                     <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
                       Live
@@ -641,12 +644,12 @@ export const WorkspaceDashboardPage: React.FC = () => {
             </div>
 
             {/* Navigation & Filters Bar */}
-            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-zinc-900/80 backdrop-blur-md rounded-xl p-2.5 border border-white/10">
-              <div className="flex items-center gap-1 overflow-x-auto">
+            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 bg-zinc-900/80 backdrop-blur-md rounded-xl p-2.5 border border-white/10">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => handleSelectSection('boards')}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer bg-gradient-to-r from-emerald-500 to-green-500 text-zinc-950 shadow-sm shadow-emerald-500/20"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition cursor-pointer bg-gradient-to-r from-emerald-500 to-green-500 text-zinc-950 shadow-sm shadow-emerald-500/20"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
                   <span>Boards</span>
@@ -657,7 +660,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleSelectSection('templates')}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
                 >
                   <Kanban className="w-3.5 h-3.5" />
                   <span>Templates</span>
@@ -668,7 +671,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleSelectSection('home')}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
                 >
                   <Home className="w-3.5 h-3.5" />
                   <span>Home</span>
@@ -676,7 +679,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsInviteModalOpen(true)}
-                  className="px-3 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <Users className="w-3.5 h-3.5" />
                   <span>Members</span>
@@ -685,7 +688,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsCreateWorkspaceModalOpen(true)}
-                  className="px-3 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>New Workspace</span>
@@ -760,7 +763,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                     <div
                       key={board.id}
                       onClick={() => handleOpenBoard(board)}
-                      className="group relative rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between h-44"
+                      className="quasha-on-media group relative rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between h-44"
                     >
                       <div
                         className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -827,7 +830,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
                 {/* Create New Board Card */}
                 <div
                   onClick={() => setIsCreateModalOpen(true)}
@@ -849,7 +852,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                   <div
                     key={board.id}
                     onClick={() => handleOpenBoard(board)}
-                    className="group relative rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/10 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between h-44"
+                    className="quasha-on-media group relative rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/10 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between h-44"
                   >
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -953,14 +956,14 @@ export const WorkspaceDashboardPage: React.FC = () => {
             {dashboardSection === 'templates' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 {/* Header Banner */}
-                <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/10 shadow-2xl relative overflow-hidden">
-                  <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-4 sm:p-6 lg:p-8 border border-white/10 shadow-2xl relative overflow-hidden">
+                  <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
                     <div className="space-y-2">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] sm:text-xs font-semibold">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Pre-built Engineering Workflows</span>
                       </div>
-                      <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                      <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight">
                         Quasha Template Gallery
                       </h1>
                       <p className="text-xs sm:text-sm text-white/60 max-w-2xl leading-relaxed">
@@ -991,8 +994,8 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 </div>
 
                 {/* Navigation Bar */}
-                <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-zinc-900/80 backdrop-blur-md rounded-xl p-2.5 border border-white/10">
-                  <div className="flex items-center gap-1 overflow-x-auto">
+                <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 bg-zinc-900/80 backdrop-blur-md rounded-xl p-2.5 border border-white/10">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleSelectSection('boards')}
@@ -1108,7 +1111,7 @@ export const WorkspaceDashboardPage: React.FC = () => {
                         >
                           {/* Banner Header */}
                           <div
-                            className="h-28 p-4 flex flex-col justify-between relative overflow-hidden"
+                            className="quasha-on-media h-28 p-4 flex flex-col justify-between relative overflow-hidden"
                             style={{ background: template.background }}
                           >
                             <div className="flex items-center justify-between z-10">
@@ -1215,14 +1218,14 @@ export const WorkspaceDashboardPage: React.FC = () => {
             {dashboardSection === 'home' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 {/* Welcoming Banner */}
-                <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/10 shadow-2xl relative overflow-hidden">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-zinc-950 font-extrabold text-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 shrink-0">
+                <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-4 sm:p-6 lg:p-8 border border-white/10 shadow-2xl relative overflow-hidden">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+                    <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-zinc-950 font-extrabold text-lg sm:text-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 shrink-0">
                         {currentUser?.full_name ? currentUser.full_name.slice(0, 2).toUpperCase() : 'ME'}
                       </div>
-                      <div className="space-y-1">
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                      <div className="space-y-1 min-w-0">
+                        <h1 className="text-lg sm:text-2xl lg:text-3xl font-bold text-white tracking-tight break-words">
                           Welcome back, {currentUser?.full_name || 'User'} 👋
                         </h1>
                         <p className="text-xs text-white/60">
@@ -1253,8 +1256,8 @@ export const WorkspaceDashboardPage: React.FC = () => {
                 </div>
 
                 {/* Navigation Bar */}
-                <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-zinc-900/80 backdrop-blur-md rounded-xl p-2.5 border border-white/10">
-                  <div className="flex items-center gap-1 overflow-x-auto">
+                <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 bg-zinc-900/80 backdrop-blur-md rounded-xl p-2.5 border border-white/10">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleSelectSection('boards')}

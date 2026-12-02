@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { resetPassword } from '../services/auth';
 import { QuashaLogo } from '../components/QuashaLogo';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export const ResetPasswordPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -30,12 +31,17 @@ export const ResetPasswordPage: React.FC = () => {
 
   // Validations
   const isMatch = newPassword.length > 0 && newPassword === confirmPassword;
-  const isLengthValid = newPassword.length >= 10;
-  const hasNumbersAndUpper = /[0-9]/.test(newPassword) && /[A-Z]/.test(newPassword);
-  const hasSpecial = /[^A-Za-z0-9]/.test(newPassword);
+  const isLengthValid = newPassword.length >= 8;
+  const hasLettersAndChars = /[A-Za-z]/.test(newPassword) && /[^A-Za-z]/.test(newPassword);
 
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isLengthValid || !hasLettersAndChars) {
+      setErrorMessage(
+        'Password must be at least 8 characters and combine letters with numbers or special characters.'
+      );
+      return;
+    }
     if (!isMatch) {
       setErrorMessage('Passwords do not match. Please verify both fields.');
       return;
@@ -59,7 +65,7 @@ export const ResetPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-between bg-zinc-950 font-sans text-white select-none">
+    <div className="min-h-screen w-full overflow-x-hidden relative flex flex-col justify-between bg-zinc-950 font-sans text-white select-none">
       {/* Background wallpaper with atmospheric gradient */}
       <div
         className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
@@ -71,7 +77,7 @@ export const ResetPasswordPage: React.FC = () => {
       </div>
 
       {/* Header */}
-      <header className="relative z-20 w-full bg-white/5 backdrop-blur-md border-b border-white/10 shadow-sm">
+      <header className="relative z-20 w-full bg-white/85 dark:bg-white/5 backdrop-blur-md border-b border-zinc-200 dark:border-white/10 shadow-sm">
         <div className="h-16 w-full px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/dashboard" className="flex items-center gap-2 text-white">
@@ -83,11 +89,12 @@ export const ResetPasswordPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-3 sm:gap-4 text-xs">
             <div className="hidden sm:flex items-center gap-1.5 text-white/80">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>256-bit TLS Encrypted</span>
             </div>
+            <ThemeToggle className="bg-white/10 hover:bg-white/15 border border-white/10" />
             <Link
               to="/dashboard"
               className="flex items-center gap-1 text-white/90 hover:text-white transition-colors font-medium"
@@ -101,10 +108,10 @@ export const ResetPasswordPage: React.FC = () => {
 
       {/* Main Container */}
       <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-md my-4 relative">
+        <div className="w-full max-w-md my-4 relative animate-in fade-in zoom-in-95 duration-300">
           {/* Ambient Glows */}
-          <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-green-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none quasha-glow-pulse" />
+          <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-green-500/20 rounded-full blur-3xl pointer-events-none quasha-glow-pulse" />
 
           {/* Elevated Reset Card */}
           <div className="relative bg-zinc-900/90 backdrop-blur-xl rounded-2xl p-6 sm:p-8 border border-white/10 shadow-2xl text-white overflow-hidden">
@@ -209,19 +216,15 @@ export const ResetPasswordPage: React.FC = () => {
                 {/* Security Criteria */}
                 <div className="bg-white/5 border border-white/5 rounded-xl p-3 space-y-1.5 text-[11px]">
                   <span className="block font-bold text-white/50 uppercase tracking-wider text-[10px]">
-                    Security Criteria
+                    Password Requirements
                   </span>
                   <div className="flex items-center gap-1.5 text-white/70">
                     <Check className={`w-3.5 h-3.5 ${isLengthValid ? 'text-emerald-400' : 'text-white/30'}`} />
-                    <span className={isLengthValid ? 'text-emerald-300' : ''}>10+ characters length</span>
+                    <span className={isLengthValid ? 'text-emerald-300' : ''}>Minimum 8 characters</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-white/70">
-                    <Check className={`w-3.5 h-3.5 ${hasNumbersAndUpper ? 'text-emerald-400' : 'text-white/30'}`} />
-                    <span className={hasNumbersAndUpper ? 'text-emerald-300' : ''}>Numbers & uppercase characters included</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-white/70">
-                    <Check className={`w-3.5 h-3.5 ${hasSpecial ? 'text-emerald-400' : 'text-white/30'}`} />
-                    <span className={hasSpecial ? 'text-emerald-300' : ''}>Special characters ($%#@)</span>
+                    <Check className={`w-3.5 h-3.5 ${hasLettersAndChars ? 'text-emerald-400' : 'text-white/30'}`} />
+                    <span className={hasLettersAndChars ? 'text-emerald-300' : ''}>Combination of letters and numbers or characters</span>
                   </div>
                 </div>
 

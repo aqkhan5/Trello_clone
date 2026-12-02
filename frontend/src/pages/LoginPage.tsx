@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { login } from '../services/auth';
 import { QuashaLogo } from '../components/QuashaLogo';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -49,7 +50,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-between bg-zinc-950 font-sans text-white select-none">
+    <div className="min-h-screen w-full overflow-x-hidden relative flex flex-col justify-between bg-zinc-950 font-sans text-white select-none">
       {/* Background wallpaper with atmospheric gradient */}
       <div
         className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
@@ -61,7 +62,7 @@ export const LoginPage: React.FC = () => {
       </div>
 
       {/* Header bar */}
-      <header className="relative z-20 w-full bg-white/5 backdrop-blur-md border-b border-white/10 shadow-sm">
+      <header className="relative z-20 w-full bg-white/85 dark:bg-white/5 backdrop-blur-md border-b border-zinc-200 dark:border-white/10 shadow-sm">
         <div className="h-16 w-full px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/dashboard" className="flex items-center gap-2 text-white">
@@ -73,11 +74,12 @@ export const LoginPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-3 sm:gap-4 text-xs">
             <div className="hidden sm:flex items-center gap-1.5 text-white/80">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>256-bit TLS Encrypted</span>
             </div>
+            <ThemeToggle className="bg-white/10 hover:bg-white/15 border border-white/10" />
             <Link
               to="/dashboard"
               className="flex items-center gap-1 text-white/90 hover:text-white transition-colors font-medium"
@@ -91,9 +93,9 @@ export const LoginPage: React.FC = () => {
 
       {/* Main Container */}
       <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-md relative my-4">
+        <div className="w-full max-w-md relative my-4 animate-in fade-in zoom-in-95 duration-300">
           {/* Ambient back-glow */}
-          <div className="absolute -inset-1.5 bg-gradient-to-r from-emerald-500/25 via-green-500/20 to-emerald-400/25 rounded-3xl blur-xl opacity-75 pointer-events-none" />
+          <div className="absolute -inset-1.5 bg-gradient-to-r from-emerald-500/25 via-green-500/20 to-emerald-400/25 rounded-3xl blur-xl opacity-75 pointer-events-none quasha-glow-pulse" />
 
           {/* Centered Glass Card */}
           <div className="relative bg-zinc-900/90 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl text-white">

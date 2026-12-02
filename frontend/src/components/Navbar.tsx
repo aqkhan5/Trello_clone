@@ -19,6 +19,7 @@ import GlobalSearchModal from './GlobalSearchModal';
 import NotificationsPopover from './NotificationsPopover';
 import HelpModal from './HelpModal';
 import { QuashaLogo } from './QuashaLogo';
+import { ThemeToggle } from './ThemeToggle';
 
 export interface NavbarProps {
   onMobileMenuToggle?: () => void;
@@ -288,6 +289,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Right controls */}
       <div className="flex items-center gap-1.5">
+        {/* Theme Toggle */}
+        <ThemeToggle className="rounded-full text-white/70 hover:bg-white/10 hover:text-white" />
+
         {/* Notifications Bell */}
         <div className="relative">
           <button
