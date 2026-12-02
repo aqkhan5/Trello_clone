@@ -68,11 +68,11 @@ export const CreateBoardModal: React.FC<CreateBoardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md bg-zinc-900 text-white rounded-2xl border border-white/10 shadow-2xl p-6 overflow-hidden"
+        className="relative w-full max-w-md bg-zinc-900 text-white rounded-2xl border border-white/10 shadow-2xl p-6 overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
