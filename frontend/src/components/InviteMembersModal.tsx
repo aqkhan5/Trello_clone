@@ -150,7 +150,7 @@ export const InviteMembersModal: React.FC<InviteMembersModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg bg-zinc-900 text-white rounded-2xl border border-white/10 shadow-2xl p-6 overflow-hidden"
+        className="relative w-full max-w-lg bg-zinc-900 text-white rounded-2xl border border-white/10 shadow-2xl p-6 overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
