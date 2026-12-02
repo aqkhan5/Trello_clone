@@ -1,10 +1,22 @@
 from datetime import datetime, timedelta, timezone
+import re
 from typing import Any
 
 import bcrypt
 import jwt
 
 from app.core.config import settings
+
+
+def validate_password_policy(password: str) -> str:
+    """Validate that password is at least 8 chars and combines letters with digits or symbols."""
+    if len(password) < 8:
+        raise ValueError("Password must be at least 8 characters long.")
+    if not re.search(r"[A-Za-z]", password) or not re.search(r"[^A-Za-z]", password):
+        raise ValueError(
+            "Password must be a combination of letters and numbers or special characters."
+        )
+    return password
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     password_bytes = plain_password.encode("utf-8")[:72]
